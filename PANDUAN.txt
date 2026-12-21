@@ -1,0 +1,90 @@
+PANDUAN CEPAT • VERSI 4 • PHP 8.5.12
+
+JADWAL SUDAH DISERTAKAN
+Saat pertama kali dibuka, aplikasi otomatis mengisi SQLite dari lampiran
+Jadwal_RSUD_Ajibarang.csv. File Excel berisi data yang sama. Tidak perlu
+mengunggah salah satunya lagi. Pemasangan baru berisi 209 entri mingguan,
+44 dokter dan tenaga layanan, 22 unit, berlaku mulai 21 Desember 2026.
+Jam praktik tidak tercantum pada 48 baris. Jam akhir tidak tercantum
+pada 2 baris lainnya. Periksa dan lengkapi sesuai informasi resmi.
+Penutupan 25–26 Desember 2026 mengikuti poster Natal yang diberikan.
+Pengumuman gambar baru tetap terpisah dari pengaturan jadwal.
+Data awal hanya dimasukkan satu kali. Pada pembaruan, entri lama yang
+beririsan dengan hari dokter di unit yang sama dipertahankan.
+
+MENAMBAH TANPA INPUT ULANG
+• Admin > Tambah Dokter. Isi nama dan poli sekali, pilih semua hari dengan
+  jam yang sama, tanggal mulai dan status, lalu Simpan & Tampilkan.
+• Untuk jam berbeda, cari di Daftar & status jadwal, pilih Tambah jadwal
+  dokter ini. Nama dan poli langsung terisi. Gunakan Edit untuk koreksi.
+• Admin > Unggah Jadwal Dokter. Gunakan CSV UTF-8 (koma atau titik koma)
+  atau Excel .xlsx (sheet1). Excel memerlukan ZIP dan DOM PHP. Aktifkan
+  extension=zip di php.ini Apache bila diperlukan, lalu restart Apache.
+  Maksimal 2 MB dan 2.000 baris. Jangan gunakan rumus atau .xls.
+• Gunakan kolom Layanan, Nama dan gelar, Hari, Jam mulai, Jam akhir,
+  Keterangan. Format asli lampiran diterima. Satu hari per baris.
+  Gunakan nama lengkap hari, waktu HH:MM atau nilai waktu Excel.
+  Tulis Selesai bila akhir mengikuti pelayanan. Jam kosong dianggap
+  tidak tercantum. File contoh adalah data awal, bukan ekspor data terkini.
+• Pilih tanggal berlaku, klik Periksa file, cek pratinjau dan simpan.
+  Hanya entri baru ditambahkan. Dokter, poli dan hari yang sama dilewati
+  walaupun jam berbeda. Data lama, termasuk status Tutup, tetap ada.
+  Gunakan Edit jika ingin mengganti jam. Untuk sesi kedua pada hari yang
+  sama gunakan formulir manual. Gunakan ejaan serta gelar yang konsisten.
+• Baris baru berulang setiap minggu dengan status Buka. Perubahan cuti
+  dan libur berikutnya dilakukan lewat formulir Admin. Cek jadwal sebelum
+  membuka akses publik. Jangan mengunggah data pasien.
+
+RSUD AJIBARANG • VERSI 4 • PHP 8.5.12 • Apache + PDO SQLite
+
+PEMASANGAN
+1. Ekstrak ZIP di luar htdocs. Salin folder rsud ke C:\xampp\htdocs.
+   Pastikan ada C:\xampp\htdocs\rsud\index.php.
+2. Untuk pembaruan, hentikan Apache lebih dulu. Cadangkan folder rsud dan
+   data-ajibarang di luar web. Ganti seluruh folder rsud dengan folder baru.
+   Biarkan data-ajibarang di tempatnya. Jangan menaruh ZIP di htdocs.
+3. Aktifkan extension=pdo_sqlite dan file_uploads=On di php.ini milik Apache.
+   Gunakan upload_max_filesize=5M atau lebih, post_max_size=10M atau lebih.
+   Mulai ulang Apache. Berikan akses tulis untuk akun Apache pada folder
+   C:\xampp\data-ajibarang (satu tingkat di atas DocumentRoot).
+4. Di komputer server buka http://localhost/rsud/admin.php untuk membuat
+   kata sandi pertama (12–72 karakter ASCII) atau masuk dengan sandi lama.
+   Sesi berakhir setelah 30 menit tidak aktif. Klik Keluar bila selesai.
+5. Halaman publik http://localhost/rsud/ dapat dibuka tanpa login.
+   Untuk masyarakat di internet gunakan hosting produksi dengan HTTPS dan
+   domain rumah sakit. Alamat localhost berlaku di komputer server saja.
+
+POSTER
+Pilih satu gambar JPG, PNG atau WebP hingga 5 MB dan 20 megapiksel.
+Klik Unggah & Tampilkan. File langsung tampil, tanpa OCR atau isian lain.
+Nama file digunakan sebagai judul. Pilih nama yang mudah dipahami.
+Gambar dan metadata aslinya bersifat publik. Jangan unggah data pasien.
+Gambar identik kembali ke urutan teratas tanpa duplikasi. Gunakan Sembunyikan
+untuk menarik poster kedaluwarsa, Tampilkan untuk menerbitkan kembali.
+Hapus menghilangkan poster beserta data lama terkait secara permanen.
+Instalasi baru menampilkan kedua poster kiriman sebagai contoh. Periksa
+kesesuaiannya sebelum dibuka ke masyarakat. Pada pembaruan versi 2, poster
+yang masih draf tetap tersembunyi. Klik Tampilkan bila sudah siap.
+Poster tidak mengubah entri jadwal dan tidak hilang secara otomatis.
+
+INPUT JADWAL DOKTER
+Admin > Input Jadwal Dokter > Praktik dokter. Isi nama, poli, tanggal mulai,
+jam praktik serta status Buka atau Tutup. Pilih hari untuk jadwal mingguan.
+Untuk satu tanggal saja, jangan centang hari dan samakan tanggal awal/akhir.
+Bila jam akhir kosong, tertulis sampai selesai. Simpan & Tampilkan.
+Di Daftar jadwal, gunakan Ubah ke Tutup atau Ubah ke Buka tanpa menghapus.
+Perubahan berlaku pada semua tanggal entri tersebut, termasuk minggu berikut.
+Buka mengikuti jam terjadwal, bukan status kehadiran langsung.
+• Cuti dokter berlaku untuk tanggal yang diisi. Gunakan nama dan gelar
+  yang sama. Jadwal aktif dokter terkait akan diberi label Cuti.
+• Jam buka poli dengan status Tutup menandai semua jadwal di poli dengan
+  nama sama sebagai Tutup pada tanggal tersebut, sepanjang hari.
+• Tutup seluruh poli rawat jalan berlaku sesuai periode, misalnya libur.
+  Penutupan poli mengesampingkan status Buka per dokter.
+• Status pada jadwal tidak mengubah teks yang sudah tercetak di gambar.
+  Sembunyikan gambar yang tidak lagi sesuai.
+• Jadwal, cuti dan jam poli manual dari versi lama disalin satu kali.
+  Informasi hasil OCR dan pengumuman teks lama tidak ditampilkan sebagai
+  jadwal. Isi jadwal secara manual. Periksa data sebelum publikasi.
+• Pengunjung pilih Lihat Jadwal Dokter, tanggal dan nama dokter atau poli,
+  kemudian Tampilkan. Zona waktu Asia/Jakarta.
