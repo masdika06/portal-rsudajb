@@ -77,3 +77,17 @@ if(!$db->query('SELECT 1 FROM awal4')->fetchColumn()){
  }
  $db->commit();
 }
+$db->exec('CREATE TABLE IF NOT EXISTS foto_dokter(id INTEGER PRIMARY KEY AUTOINCREMENT,nama TEXT UNIQUE NOT NULL,mime TEXT NOT NULL,foto BLOB NOT NULL)');
+$db->exec('CREATE TABLE IF NOT EXISTS foto_tersembunyi(nama TEXT PRIMARY KEY)');
+function daftarFoto(){
+ global $db;
+ $asli=require __DIR__.'/tim.php';
+ foreach($db->query('SELECT nama FROM foto_tersembunyi') as $row)unset($asli[$row['nama']]);
+ return $db->query('SELECT nama,id FROM foto_dokter')->fetchAll(PDO::FETCH_KEY_PAIR)+$asli;
+}
+function potret($nama,$foto){
+ if(!$nama)return '';
+ if(isset($foto[$nama]) && str_starts_with((string)$foto[$nama],'orang'))return '<span class="potret asli '.$foto[$nama].'" role="img" aria-label="Foto '.h($nama).'"></span>';
+ if(isset($foto[$nama]))return '<img loading="lazy" class="potret" src="potret.php?id='.(int)$foto[$nama].'" alt="Foto '.h($nama).'">';
+ return '<span class="potret kosong" aria-hidden="true"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
+}

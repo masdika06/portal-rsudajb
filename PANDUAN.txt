@@ -1,3 +1,31 @@
+VERSI 4.3 • FOTO DOKTER • PHP 8.5.12
+
+Cadangkan data-ajibarang dan aplikasi lama sebelum memperbarui. Ganti folder
+rsud di htdocs dengan folder rsud dari ZIP ini. Biarkan data-ajibarang
+di tempatnya agar akun, poster dan jadwal tetap tersimpan. Tabel foto
+dibuat otomatis. Tidak perlu mengimpor ulang data jadwal.
+
+Foto 44 profil dari poster langsung tampil untuk nama dan gelar yang sama.
+Foto unggahan admin lebih diutamakan. Hapus foto menyembunyikan foto bawaan
+dan menghapus unggahan untuk nama tersebut. Berkas poster sumber tim.webp
+tetap ada dalam aplikasi dan dapat diakses publik.
+
+Cara mengganti foto
+1. Masuk melalui admin.php > Daftar & status jadwal > Unggah Foto Dokter.
+   Bisa juga pilih Unggah foto pada kartu dokter yang dimaksud.
+2. Cari dokter, periksa nama lengkap, gelar, dan poli. Pilih foto yang
+   diizinkan untuk publikasi, berformat JPG, PNG atau WebP maksimal 5 MB
+   dan 20 megapiksel. Gunakan foto wajah di tengah.
+3. Periksa pratinjau lalu klik Simpan & Tampilkan. Muat ulang halaman
+   publik dan cari dokter pada tanggal praktiknya.
+4. Klik Ganti foto untuk memperbarui. Hapus foto menghapus fotonya saja.
+
+Satu foto berlaku pada semua jadwal dan poli dengan tulisan nama serta
+gelar persis sama. Jika dua orang berbeda memakai nama dan gelar identik,
+bedakan nama tampilannya sebelum mengunggah. Jika nama atau gelar berubah,
+hapus foto pada nama lama terlebih dahulu dan unggah kembali pada nama baru.
+Nama tanpa foto menggunakan ikon profil. File uji tidak disertakan.
+
 PANDUAN CEPAT • VERSI 4 • PHP 8.5.12
 
 JADWAL SUDAH DISERTAKAN

@@ -15,7 +15,7 @@ return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="curr
 }
 $items=galeri();
 ?>
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informasi Layanan | RSUD Ajibarang</title><link rel="icon" href="logo.webp"><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informasi Layanan | RSUD Ajibarang</title><link rel="icon" href="logo.webp"><link rel="stylesheet" href="style.css?v=43"></head>
 <body><header><div class="wrap bar">
 <a href="./" class="brand"><img src="logo.webp" alt="Lambang Banyumas"><span>RSUD Ajibarang<small>Kabupaten Banyumas</small></span></a>
 <nav><a href="./">Beranda</a><a href="#layanan">Poster</a><a href="#jadwal">Jadwal Dokter</a><a href="#lokasi">Lokasi</a></nav>

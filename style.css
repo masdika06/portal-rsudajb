@@ -146,3 +146,62 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
 th{background:#e9f7f4;position:sticky;top:0}
 summary{cursor:pointer;padding:15px 0;font-weight:bold}
 #jadwal .pill.closed{background:#c4192a;color:#fff}
+.profil{display:flex;align-items:center;gap:18px;min-width:0}
+.potret{width:78px;height:78px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 36%;box-shadow:0 0 0 3px white,0 0 0 4px #d1e7e2}
+.kosong{display:grid;place-items:center;color:#357269;background:#e4f4f0}
+.miniFoto{float:right;display:flex;align-items:center;flex-direction:column;gap:9px;font-size:.9rem;margin:0 0 10px 12px}
+.katalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 18px}
+.katalog a{text-decoration:none;color:var(--ink)}
+.katalog a:hover{border-color:var(--green)}
+.katalog div span{display:block;color:var(--green);margin-top:6px;font-size:.9rem}
+section.profil .potret{width:154px;height:154px}
+section.profil h2{margin:0}
+#hapus button{background:#b42330}
+#simpan:disabled{opacity:.5;cursor:wait}
+@media(max-width:650px){.profil{gap:12px}.potret{width:60px;height:60px}section.profil{flex-direction:column}.miniFoto{float:none;flex-direction:row;margin:0 0 14px}}
+
+.potret.asli{display:block;background-image:url(tim.webp);background-size:2048% 2048%;background-repeat:no-repeat}
+.asli.orang0{background-position:2.310062% 15.811088%}
+.asli.orang1{background-position:2.310062% 21.714579%}
+.asli.orang2{background-position:2.310062% 27.618070%}
+.asli.orang3{background-position:2.310062% 36.396304%}
+.asli.orang4{background-position:2.310062% 42.556468%}
+.asli.orang5{background-position:2.310062% 51.540041%}
+.asli.orang6{background-position:2.310062% 60.318275%}
+.asli.orang7{background-position:2.310062% 66.478439%}
+.asli.orang8{background-position:2.310062% 77.361396%}
+.asli.orang9{background-position:23.819302% 15.811088%}
+.asli.orang10{background-position:23.819302% 24.589322%}
+.asli.orang11{background-position:23.819302% 30.800821%}
+.asli.orang12{background-position:23.819302% 37.012320%}
+.asli.orang13{background-position:23.819302% 45.739220%}
+.asli.orang14{background-position:23.819302% 51.950719%}
+.asli.orang15{background-position:23.819302% 58.162218%}
+.asli.orang16{background-position:23.819302% 64.322382%}
+.asli.orang17{background-position:23.819302% 70.585216%}
+.asli.orang18{background-position:23.819302% 79.312115%}
+.asli.orang19{background-position:43.685832% 15.862423%}
+.asli.orang20{background-position:43.685832% 24.691992%}
+.asli.orang21{background-position:43.685832% 33.470226%}
+.asli.orang22{background-position:43.685832% 39.681725%}
+.asli.orang23{background-position:43.685832% 48.511294%}
+.asli.orang24{background-position:43.685832% 57.289528%}
+.asli.orang25{background-position:43.685832% 66.119097%}
+.asli.orang26{background-position:43.685832% 72.279261%}
+.asli.orang27{background-position:61.396304% 15.862423%}
+.asli.orang28{background-position:61.396304% 22.073922%}
+.asli.orang29{background-position:61.396304% 32.135524%}
+.asli.orang30{background-position:61.396304% 42.967146%}
+.asli.orang31{background-position:61.396304% 49.127310%}
+.asli.orang32{background-position:61.396304% 55.287474%}
+.asli.orang33{background-position:61.396304% 61.498973%}
+.asli.orang34{background-position:61.396304% 68.275154%}
+.asli.orang35{background-position:61.396304% 74.743326%}
+.asli.orang36{background-position:84.907598% 15.965092%}
+.asli.orang37{background-position:84.907598% 22.176591%}
+.asli.orang38{background-position:84.907598% 40.503080%}
+.asli.orang39{background-position:84.907598% 46.663244%}
+.asli.orang40{background-position:84.907598% 57.084189%}
+.asli.orang41{background-position:84.907598% 66.324435%}
+.asli.orang42{background-position:84.907598% 72.689938%}
+.asli.orang43{background-position:84.907598% 79.312115%}

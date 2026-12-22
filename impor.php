@@ -28,7 +28,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  }catch(DomainException $e){$err=$e->getMessage();}
 }
 ?>
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unggah Jadwal Dokter</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unggah Jadwal Dokter</title><link rel="stylesheet" href="style.css?v=43">
 <body class="admin"><header><div class="wrap bar"><a class="brand" href="admin.php"><img src="logo.webp" alt="">Menu Admin</a><a href="jadwal.php">Daftar jadwal</a></div></header>
 <main class="wrap"><h1>Unggah Jadwal Dokter</h1>
 <p>Untuk menambah satu dokter, gunakan <a href="jadwal.php#jadwalForm">Tambah Dokter</a>. Untuk banyak jadwal, unggah file yang hanya berisi tambahan atau file lengkap.</p>

@@ -46,7 +46,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 function hidden($act,$id=0){global $token;echo '<input type="hidden" name="csrf" value="'.$token.'"><input type="hidden" name="act" value="'.$act.'"><input type="hidden" name="id" value="'.$id.'">';}
 $msg=$_SESSION['msg']??'';unset($_SESSION['msg']);
 ?>
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin • RSUD Ajibarang</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin • RSUD Ajibarang</title><link rel="stylesheet" href="style.css?v=43">
 <body class="admin"><header><div class="wrap bar"><a href="./" class="brand"><img src="logo.webp" alt="">RSUD Ajibarang</a><a href="./">Halaman publik</a><?php if($admin):?><form method="post"><?php hidden('logout')?><button>Keluar</button></form><?php endif?></div></header>
 <main class="wrap">
 <?php if($msg):?><p class="notice"><?=h($msg)?></p><?php endif?>
@@ -60,7 +60,7 @@ $msg=$_SESSION['msg']??'';unset($_SESSION['msg']);
 <h1>Kelola layanan</h1><div class="box"><h2>Jadwal dokter</h2>
 <?php $rekap=$db->query("SELECT COUNT(DISTINCT dokter) AS n, COUNT(DISTINCT poli) AS p,COUNT(*) AS j FROM praktik WHERE jenis='jadwal'")->fetch();?>
 <p><?=$rekap['n']?> tenaga layanan · <?=$rekap['p']?> unit · <?=$rekap['j']?> entri jadwal</p>
-<div class="actions"><a class="outline" href="jadwal.php#jadwalForm">Tambah Dokter</a><a class="outline" href="impor.php">Unggah Jadwal Dokter</a><a class="outline" href="jadwal.php#daftar">Daftar &amp; status jadwal</a></div></div><h2>Kelola poster</h2>
+<div class="actions"><a class="outline" href="jadwal.php#jadwalForm">Tambah Dokter</a><a class="outline" href="foto-dokter.php">Unggah Foto Dokter</a><a class="outline" href="impor.php">Unggah Jadwal Dokter</a><a class="outline" href="jadwal.php#daftar">Daftar &amp; status jadwal</a></div></div><h2>Kelola poster</h2>
 <form method="post" class="box" enctype="multipart/form-data"><?php hidden('upload')?>
 <label>Pilih gambar untuk halaman publik<input type="file" name="gambar" accept="image/jpeg,image/png,image/webp" required></label>
 <p>JPG, PNG atau WebP hingga 5 MB. Nama file menjadi judul poster. Pastikan gambar dan nama file boleh dibaca masyarakat.</p>

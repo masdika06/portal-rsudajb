@@ -51,7 +51,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 $all=$db->query('SELECT * FROM praktik ORDER BY poli,dokter,mulai DESC')->fetchAll(PDO::FETCH_ASSOC);
 ?>
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Input Jadwal Dokter • RSUD Ajibarang</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Input Jadwal Dokter • RSUD Ajibarang</title><link rel="stylesheet" href="style.css?v=43">
 <body class="admin"><header><div class="wrap bar"><a class="brand" href="admin.php"><img src="logo.webp" alt="">Menu Admin</a><a href="./#jadwal">Lihat jadwal publik</a></div></header>
 <main class="wrap"><h1><?=$id?'Edit Jadwal Dokter':'Tambah Dokter dan Jadwal'?></h1>
 <?php if($info):?><p role="status" class="notice"><?=h($info)?></p><?php endif?>
@@ -69,9 +69,9 @@ $all=$db->query('SELECT * FROM praktik ORDER BY poli,dokter,mulai DESC')->fetchA
 <label>Keterangan publik (opsional)<textarea name="catatan" maxlength="300"><?=h($v['catatan'])?></textarea></label>
 <button>Simpan &amp; Tampilkan</button> <a href="jadwal.php">Batal</a>
 </form>
-<h2 id="daftar">Daftar jadwal</h2><div class="actions"><a class="outline" href="jadwal.php#jadwalForm">Tambah Dokter</a><a class="outline" href="impor.php">Unggah CSV / Excel</a></div><label>Cari nama dokter, poli atau hari<input id="filter" type="search" placeholder="Ketik untuk menyaring jadwal"></label><p>Perubahan status berlaku untuk semua hari pada entri tersebut hingga diubah kembali. Untuk satu hari saja, gunakan cuti atau penutupan sesuai tanggal. Status Tutup pada jam poli berlaku untuk seluruh dokter di poli itu pada tanggal terkait.</p>
-<?php foreach($all as $r):?>
-<section class="box entry"><strong><?=h($jenis[$r['jenis']].' · '.$r['poli'].' '.$r['dokter'])?></strong>
+<h2 id="daftar">Daftar jadwal</h2><div class="actions"><a class="outline" href="jadwal.php#jadwalForm">Tambah Dokter</a><a class="outline" href="foto-dokter.php">Unggah Foto Dokter</a><a class="outline" href="impor.php">Unggah CSV / Excel</a></div><label>Cari nama dokter, poli atau hari<input id="filter" type="search" placeholder="Ketik untuk menyaring jadwal"></label><p>Perubahan status berlaku untuk semua hari pada entri tersebut hingga diubah kembali. Untuk satu hari saja, gunakan cuti atau penutupan sesuai tanggal. Status Tutup pada jam poli berlaku untuk seluruh dokter di poli itu pada tanggal terkait.</p>
+<?php $foto=daftarFoto();foreach($all as $r):?>
+<section class="box entry"><?php if($r['dokter']):?><a class="miniFoto" href="foto-dokter.php?nama=<?=rawurlencode($r['dokter'])?>"><?=potret($r['dokter'],$foto)?><?=isset($foto[$r['dokter']])?'Ganti foto':'Unggah foto'?></a><?php endif?><strong><?=h($jenis[$r['jenis']].' · '.$r['poli'].' '.$r['dokter'])?></strong>
 <p><?=h(($r['hari']?implode(', ',array_intersect_key($hari,array_flip(str_split($r['hari'])))).' · ':'').jam($r))?></p>
 <p><?=tgl($r['mulai'])?> – <?=$r['akhir']?tgl($r['akhir']):'seterusnya'?> <?=h($r['catatan'])?></p>
 <?php if(in_array($r['jenis'],['poli','jadwal'])):?><form method="post" action="?id=<?=$r['id']?>"><input type="hidden" name="csrf" value="<?=$token?>"><input type="hidden" name="act" value="status"><input type="hidden" name="buka" value="<?=$r['buka']?0:1?>"><b class="pill <?=$r['buka']?'':'closed'?>"><?=$r['buka']?'Buka':'Tutup'?></b> <button><?=$r['buka']?'Ubah ke Tutup':'Ubah ke Buka'?></button></form><?php endif?>
