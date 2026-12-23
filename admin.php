@@ -52,7 +52,7 @@ $msg=$_SESSION['msg']??'';unset($_SESSION['msg']);
 <?php if($msg):?><p class="notice"><?=h($msg)?></p><?php endif?>
 <?php if(!$admin):?>
 <form class="box login" method="post"><?php hidden('login')?><h1><?=$hash?'Masuk Admin':'Buat Akun Admin'?></h1>
-<?php if(!$hash&&!$local):?>Akun pertama hanya dapat dibuat melalui localhost pada komputer server.
+<?php if(!$hash&&!$local):?>Akunn pertama hanya dapat dibuat melalui localhost pada komputer server.
 <?php else:?><label>Kata sandi<input name="pass" type="password" required minlength="12" maxlength="72"></label>
 <?php if(!$hash):?><label>Ulangi kata sandi (minimal 12 karakter)<input type="password" name="ulang" required></label><?php endif?>
 <button><?=$hash?'Masuk':'Buat akun'?></button><?php endif?></form>
